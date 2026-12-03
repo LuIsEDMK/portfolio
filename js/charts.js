@@ -154,12 +154,18 @@ function initParticles(canvas) {
 // 2. ILUSTRAÇÕES DOS PROJETOS (decorativas, 400×260)
 // ==========================================================
 function projectArt(p, index) {
-    const k = [p.title, p.tech, ...p.tags.map(t => t.name)].join(' ').toLowerCase();
+    const k = [p.title, p.tech, ...(p.tags || []).map(t => (typeof t === 'string' ? t : t.name))].join(' ').toLowerCase();
+    const type = p.art
+        || (/time series|forecast|lstm|previs/.test(k) ? 'line'
+        : /classif|xgboost|fraud|forest|health|risco/.test(k) ? 'roc'
+        : /nlp|bert|sentiment/.test(k) ? 'bars'
+        : /vision|yolo|detec/.test(k) ? 'boxes'
+        : 'clusters');
     const r = mulberry32(index + 7);
     const grid = [70, 120, 170, 220].map(y => `<line class="art-grid" x1="30" x2="370" y1="${y}" y2="${y}"/>`).join('');
     let body;
 
-    if (/time series|forecast|lstm|previs/.test(k)) {
+    if (type === 'line') {
         // série histórica + previsão com faixa de incerteza
         const hist = [];
         let y = 170;
@@ -181,7 +187,7 @@ function projectArt(p, index) {
             <polyline class="art-line" points="${pts(hist)}"/>
             <polyline class="art-dash" points="${pts(fc)}"/>
             <text class="art-label" x="${lx + 8}" y="52">PREVISÃO</text>`;
-    } else if (/classif|xgboost|fraud|forest|health|risco/.test(k)) {
+    } else if (type === 'roc') {
         // curva ROC (formato varia por projeto)
         const curve = `M60,230 C${(64 + r() * 30).toFixed(0)},${(70 + r() * 70).toFixed(0)} ${(110 + r() * 80).toFixed(0)},${(42 + r() * 25).toFixed(0)} 360,40`;
         body = `${grid}
@@ -190,13 +196,55 @@ function projectArt(p, index) {
             <path class="art-line" d="${curve}"/>
             <polyline class="art-grid" points="60,30 60,230 370,230" style="stroke:rgba(255,255,255,.5)"/>
             <text class="art-label" x="250" y="200">CURVA ROC</text>`;
-    } else if (/nlp|bert|sentiment/.test(k)) {
+    } else if (type === 'hist') {
+        // histograma + curva de densidade (Weibull k=2)
+        const n = 16, x0 = 40, x1 = 360, base = 225, bw = (x1 - x0) / n;
+        const pdf = x => 2 * x * Math.exp(-x * x);
+        const scale = 165 / pdf(Math.SQRT1_2);
+        const barsSvg = Array.from({ length: n }, (_, i) => {
+            const xm = ((i + .5) / n) * 2.8;
+            const hgt = Math.max(3, pdf(xm) * scale * (0.82 + r() * 0.36));
+            return `<rect class="art-soft" x="${(x0 + i * bw + 1.5).toFixed(1)}" y="${(base - hgt).toFixed(1)}" width="${(bw - 3).toFixed(1)}" height="${hgt.toFixed(1)}" rx="3"/>`;
+        }).join('');
+        const curve = Array.from({ length: 57 }, (_, i) => {
+            const x = (i / 56) * 2.8;
+            return `${(x0 + (x / 2.8) * (x1 - x0)).toFixed(1)},${(base - pdf(x) * scale).toFixed(1)}`;
+        }).join(' ');
+        body = `${grid}${barsSvg}
+            <polyline class="art-line" points="${curve}"/>
+            <line class="art-grid" x1="30" x2="370" y1="${base}" y2="${base}" style="stroke:rgba(255,255,255,.5)"/>
+            <text class="art-label" x="250" y="62">WEIBULL</text>`;
+    } else if (type === 'heat') {
+        // heatmap (ex.: nota média por gênero × década)
+        const cols = 8, rows = 5, cw = 40, ch = 38, ox = 40, oy = 34;
+        body = Array.from({ length: rows * cols }, (_, i) => {
+            const c = i % cols, rr = Math.floor(i / cols);
+            const v = Math.min(1, Math.max(.08, .25 + (c / cols) * .4 + (r() - .5) * .5 - rr * .04));
+            return `<rect x="${ox + c * cw}" y="${oy + rr * ch}" width="${cw - 4}" height="${ch - 4}" rx="4" fill="rgba(255,255,255,${v.toFixed(2)})"/>`;
+        }).join('') + `<text class="art-label" x="${ox}" y="${oy + rows * ch + 16}">DÉCADA →</text>`;
+    } else if (type === 'network') {
+        // grafo do agente + rastro (trace) das etapas
+        const center = [200, 100];
+        const nodes = [[90, 50, 'LLM'], [310, 50, 'TOOLS'], [80, 150, 'MEMÓRIA'], [320, 150, 'POSTGRES']];
+        const edges = nodes.map(([x, y]) => `<line class="art-dash" x1="${center[0]}" y1="${center[1]}" x2="${x}" y2="${y}"/>`).join('');
+        const nodeSvg = nodes.map(([x, y, l]) => `
+            <circle class="art-soft" cx="${x}" cy="${y}" r="22"/>
+            <circle class="art-dot" cx="${x}" cy="${y}" r="6"/>
+            <text class="art-label" x="${x}" y="${y + 38}" text-anchor="middle">${l}</text>`).join('');
+        const spans = [[60, 120], [100, 70], [175, 95], [275, 65]].map(([x, w], i) =>
+            `<rect class="${i === 2 ? 'art-fill' : 'art-soft'}" x="${x}" y="${208 + (i % 2) * 14}" width="${w}" height="10" rx="3"/>`).join('');
+        body = `${edges}${nodeSvg}
+            <circle class="art-fill" cx="${center[0]}" cy="${center[1]}" r="30"/>
+            <text class="art-label" x="${center[0]}" y="${center[1] + 4}" text-anchor="middle" style="fill:#4a1349">AGENTE</text>
+            <line class="art-grid" x1="40" x2="360" y1="200" y2="200" style="stroke:rgba(255,255,255,.35)"/>
+            ${spans}`;
+    } else if (type === 'bars') {
         // barras horizontais (scores / atenção)
         body = Array.from({ length: 7 }, (_, i) => {
             const wdt = 60 + r() * 250, hi = i === 2;
             return `<rect class="${hi ? 'art-fill' : 'art-soft'}" x="40" y="${36 + i * 28}" width="${wdt.toFixed(0)}" height="16" rx="4"/>`;
         }).join('');
-    } else if (/vision|yolo|detec/.test(k)) {
+    } else if (type === 'boxes') {
         // nuvem de pontos com caixas de detecção
         const dots = Array.from({ length: 70 }, () =>
             `<circle class="art-dot-soft" cx="${(20 + r() * 360).toFixed(0)}" cy="${(20 + r() * 220).toFixed(0)}" r="${(1.5 + r() * 2).toFixed(1)}"/>`).join('');

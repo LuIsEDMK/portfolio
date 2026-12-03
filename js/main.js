@@ -13,12 +13,15 @@ function renderProjects() {
     if (!list || !window.projectsData) return;
 
     list.innerHTML = window.projectsData.map((p, i) => {
-        const tags = [...p.tags.map(t => t.name), p.tech].filter(Boolean);
+        const tags = (p.tags || []).map(t => (typeof t === 'string' ? t : t.name));
         const demo = p.link && p.link !== '#'
-            ? `<a class="pill" href="${esc(p.link)}" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square"></i> Ver demo</a>` : '';
+            ? `<a class="pill" href="${esc(p.link)}" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square"></i> ${esc(p.linkLabel || 'Ver demo')}</a>` : '';
+        const art = p.image
+            ? `<img src="${esc(p.image)}" alt="Imagem do projeto ${esc(p.title)}" loading="lazy">`
+            : (window.projectArt ? window.projectArt(p, i) : '');
         return `
         <article class="project reveal">
-            <div class="project__art">${window.projectArt ? window.projectArt(p, i) : ''}</div>
+            <div class="project__art${p.image ? ' project__art--img' : ''}${p.fit === 'contain' ? ' project__art--contain' : ''}">${art}</div>
             <div class="project__body">
                 <div class="project__tags">${tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
                 <h3>${esc(p.title)}</h3>

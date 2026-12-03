@@ -3,427 +3,157 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Luis EDMK | Data Scientist & ML Engineer</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Font Awesome -->
+    <title>Luis Eduardo Sade — Data Scientist</title>
+    <meta name="description" content="Luis Eduardo Sade — Data Scientist & ML Engineer. Machine learning, análise de dados e modelos que viram decisão.">
+
+    <!-- Open Graph (prévia no LinkedIn / WhatsApp) -->
+    <meta property="og:title" content="Luis Eduardo Sade — Data Scientist">
+    <meta property="og:description" content="Machine learning, análise de dados e modelos que viram decisão.">
+    <meta property="og:image" content="https://luisedmk.github.io/portfolio/assets/profile.jpg">
+    <meta property="og:url" content="https://luisedmk.github.io/portfolio/">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind Config -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        primary: '#0f172a',
-                        accent: '#06b6d4',
-                        secondary: '#8b5cf6',
-                        dark: '#020617',
-                    },
-                    animation: {
-                        'gradient': 'gradient 8s linear infinite',
-                        'float': 'float 6s ease-in-out infinite',
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                    },
-                    keyframes: {
-                        gradient: {
-                            '0%, 100%': { backgroundPosition: '0% 50%' },
-                            '50%': { backgroundPosition: '100% 50%' },
-                        },
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-20px)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    
-    <!-- CSS Styles -->
+
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/animations.css">
 </head>
-<body class="font-sans antialiased">
+<body>
 
-    <!-- Navigation -->
-    <nav class="fixed w-full z-50 glass-card border-b border-white/10 transition-all duration-300" id="navbar">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <!-- Logo -->
-                <div class="flex-shrink-0 flex items-center gap-2">
-                    <div class="w-8 h-8 bg-gradient-to-br from-cyan-400 to-purple-600 rounded-lg flex items-center justify-center">
-                        <span class="font-bold text-white text-sm">LE</span>
-                    </div>
-                    <span class="font-bold text-xl tracking-tight">Luis<span class="text-cyan-400">EDMK</span></span>
-                </div>
-                
-                <!-- Desktop Menu -->
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-8">
-                        <a href="#home" class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition-colors">Início</a>
-                        <a href="#about" class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition-colors">Sobre</a>
-                        <a href="#skills" class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition-colors">Habilidades</a>
-                        <a href="#projects" class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition-colors">Projetos</a>
-                        <a href="#contact" class="bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-600 hover:to-purple-700 text-white px-4 py-2 rounded-full text-sm font-medium transition-all transform hover:scale-105">Contato</a>
-                    </div>
-                </div>
-                
-                <!-- Mobile Menu Button -->
-                <div class="md:hidden">
-                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
-                        <i class="fas fa-bars text-2xl"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden glass-card border-t border-white/10">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#home" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Início</a>
-                <a href="#about" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Sobre</a>
-                <a href="#skills" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Habilidades</a>
-                <a href="#projects" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Projetos</a>
-                <a href="#contact" class="text-cyan-400 hover:text-cyan-300 block px-3 py-2 rounded-md text-base font-medium">Contato</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden grid-pattern">
-        <!-- Background Elements -->
-        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-primary/50 to-dark pointer-events-none"></div>
-        <div class="absolute top-20 left-10 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl animate-pulse-slow"></div>
-        <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
-        
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
-            <!-- Status Badge -->
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-6 animate-float">
-                <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-                <span class="text-sm font-mono text-cyan-400">Disponível para oportunidades</span>
-            </div>
-            
-            <!-- Main Title -->
-            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">
-                <span class="block text-white mb-2">Transformando dados em</span>
-                <span class="gradient-text typing-cursor" id="typing-text">Insights Estratégicos</span>
+    <!-- HERO: rede de partículas -->
+    <header class="hero" id="top">
+        <canvas id="particles" aria-hidden="true"></canvas>
+        <div class="hero__content">
+            <h1>
+                <span class="hero__name">Luis Eduardo Sade</span>
+                <span class="hero__role">Data Scientist &amp; ML Engineer</span>
             </h1>
-            
-            <!-- Description -->
-            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-400 font-light">
-                Data Scientist especializado em Machine Learning, Deep Learning e Visualização de Dados. 
-                Convertendo complexidade em soluções de negócio escaláveis.
-            </p>
-            
-            <!-- CTA Buttons -->
-            <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="#projects" class="group relative px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full font-semibold text-white overflow-hidden transition-all hover:scale-105 hover:shadow-2xl hover:shadow-cyan-500/25">
-                    <span class="relative z-10 flex items-center gap-2">
-                        Ver Projetos <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                    </span>
-                    <div class="absolute inset-0 bg-gradient-to-r from-purple-600 to-cyan-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                </a>
-                <a href="https://github.com/LuIsEDMK" target="_blank" class="px-8 py-4 glass-card rounded-full font-semibold text-white hover:bg-white/10 transition-all flex items-center gap-2 border border-white/20">
-                    <i class="fab fa-github text-xl"></i> GitHub
-                </a>
+            <div class="hero__icons">
+                <a href="mailto:duduluis366@outlook.com" aria-label="E-mail"><i class="fas fa-envelope"></i></a>
+                <a href="https://github.com/LuIsEDMK" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/luis-eduardo-sade/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://luisedmk.github.io/cv/" target="_blank" rel="noopener" aria-label="Currículo"><i class="fas fa-file-lines"></i></a>
             </div>
-            
-            <!-- Tech Icons -->
-            <div class="mt-16 flex justify-center gap-8 text-gray-400">
-                <div class="flex flex-col items-center gap-2">
-                    <i class="fab fa-python text-3xl hover:text-cyan-400 transition-colors"></i>
-                    <span class="text-xs">Python</span>
-                </div>
-                <div class="flex flex-col items-center gap-2">
-                    <i class="fas fa-database text-3xl hover:text-cyan-400 transition-colors"></i>
-                    <span class="text-xs">SQL</span>
-                </div>
-                <div class="flex flex-col items-center gap-2">
-                    <i class="fas fa-brain text-3xl hover:text-purple-400 transition-colors"></i>
-                    <span class="text-xs">ML/AI</span>
-                </div>
-                <div class="flex flex-col items-center gap-2">
-                    <i class="fas fa-chart-line text-3xl hover:text-purple-400 transition-colors"></i>
-                    <span class="text-xs">Analytics</span>
-                </div>
-            </div>
+            <nav class="hero__links" aria-label="Seções">
+                <a href="#sobre">Sobre</a><span>·</span>
+                <a href="#projetos">Projetos</a><span>·</span>
+                <a href="#numeros">Números</a><span>·</span>
+                <a href="#contato">Contato</a>
+            </nav>
         </div>
-        
-        <!-- Scroll Indicator -->
-        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
-            <i class="fas fa-chevron-down text-gray-400 text-2xl"></i>
-        </div>
-    </section>
+        <a class="hero__down" href="#sobre" aria-label="Rolar para baixo"><i class="fas fa-chevron-down"></i></a>
+    </header>
 
-    <!-- Stats Section -->
-    <section class="py-20 border-y border-white/5 bg-primary/30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-                <div class="scroll-reveal">
-                    <div class="text-4xl font-bold gradient-text mb-2" data-count="50">0</div>
-                    <div class="text-gray-400 text-sm uppercase tracking-wider">Projetos</div>
+    <main>
+        <!-- SOBRE -->
+        <section class="section" id="sobre">
+            <div class="container">
+                <div class="avatar reveal">
+                    <img src="assets/profile.jpg" alt="Foto de Luis Eduardo Sade" width="180" height="180">
                 </div>
-                <div class="scroll-reveal" style="transition-delay: 100ms;">
-                    <div class="text-4xl font-bold gradient-text mb-2" data-count="5">0</div>
-                    <div class="text-gray-400 text-sm uppercase tracking-wider">Anos Exp.</div>
-                </div>
-                <div class="scroll-reveal" style="transition-delay: 200ms;">
-                    <div class="text-4xl font-bold gradient-text mb-2" data-count="15">0</div>
-                    <div class="text-gray-400 text-sm uppercase tracking-wider">Tecnologias</div>
-                </div>
-                <div class="scroll-reveal" style="transition-delay: 300ms;">
-                    <div class="text-4xl font-bold gradient-text mb-2" data-count="100">0</div>
-                    <div class="text-gray-400 text-sm uppercase tracking-wider">% Dedicado</div>
-                </div>
-            </div>
-        </div>
-    </section>
+                <p class="intro reveal">
+                    Sou Data Scientist e construo modelos de machine learning, pipelines de dados
+                    e análises que saem do notebook e chegam a quem decide.
+                    Gosto de dados bagunçados, perguntas reais e resultados que dá para explicar.
+                    Quer trabalhar junto ou só trocar uma ideia? Fale comigo.
+                </p>
 
-    <!-- About Section -->
-    <section id="about" class="py-24 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <!-- Text Content -->
-                <div class="scroll-reveal">
-                    <h2 class="text-3xl md:text-4xl font-bold mb-6">
-                        Sobre <span class="gradient-text">Mim</span>
-                    </h2>
-                    <div class="space-y-4 text-gray-300 leading-relaxed">
+                <div class="pillars">
+                    <div class="pillar reveal">
+                        <h2>Analisando</h2>
+                        <div class="pillar__icons" aria-hidden="true">
+                            <i class="fas fa-file-csv"></i><i class="fas fa-magnifying-glass-chart"></i><i class="fas fa-chart-column"></i>
+                        </div>
                         <p>
-                            Sou um <strong class="text-cyan-400">Data Scientist</strong> apaixonado por transformar dados brutos em soluções estratégicas de negócio. Com experiência em machine learning, estatística avançada e engenharia de dados, ajudo empresas a tomar decisões baseadas em dados.
-                        </p>
-                        <p>
-                            Minha abordagem combina <strong class="text-purple-400">rigor técnico</strong> com <strong class="text-purple-400">visão de negócio</strong>, garantindo que os modelos desenvolvidos não sejam apenas precisos, mas também aplicáveis e escaláveis em ambientes de produção.
-                        </p>
-                        <p>
-                            Atualmente focado em projetos de <strong>Deep Learning</strong>, <strong>NLP</strong> e <strong>MLOps</strong>, sempre buscando as tecnologias mais recentes para entregar resultados excepcionais.
+                            Exploro dados estruturados e não estruturados para encontrar padrões
+                            e transformar números em respostas claras, com visualizações que
+                            contam a história certa.
                         </p>
                     </div>
-                    
-                    <!-- Tags -->
-                    <div class="mt-8 flex flex-wrap gap-3">
-                        <span class="px-4 py-2 rounded-full glass-card text-sm text-cyan-400 border border-cyan-400/20">
-                            <i class="fas fa-check-circle mr-2"></i>Resolução de Problemas
-                        </span>
-                        <span class="px-4 py-2 rounded-full glass-card text-sm text-purple-400 border border-purple-400/20">
-                            <i class="fas fa-check-circle mr-2"></i>Pensamento Analítico
-                        </span>
-                        <span class="px-4 py-2 rounded-full glass-card text-sm text-pink-400 border border-pink-400/20">
-                            <i class="fas fa-check-circle mr-2"></i>Comunicação Técnica
-                        </span>
-                    </div>
-                </div>
-                
-                <!-- Profile Card -->
-                <div class="scroll-reveal relative">
-                    <div class="relative w-full aspect-square max-w-md mx-auto">
-                        <!-- Decorative Elements -->
-                        <div class="absolute inset-0 bg-gradient-to-br from-cyan-500 to-purple-600 rounded-2xl rotate-6 opacity-20"></div>
-                        <div class="absolute inset-0 bg-gradient-to-br from-cyan-500 to-purple-600 rounded-2xl -rotate-6 opacity-20"></div>
-                        
-                        <!-- Card -->
-                        <div class="relative glass-card rounded-2xl p-8 h-full flex flex-col justify-center items-center text-center border border-white/10">
-                            <!-- Profile Image -->
-                            <div class="relative mb-6">
-                                <div class="w-40 h-40 rounded-full overflow-hidden border-4 border-cyan-400/30 shadow-2xl shadow-cyan-500/20">
-                                    <img src="assets/profile.jpg" alt="Luis EDMK" class="w-full h-full object-cover">
-                                </div>
-                                <div class="absolute -bottom-2 -right-2 w-12 h-12 bg-gradient-to-br from-cyan-400 to-purple-600 rounded-full flex items-center justify-center">
-                                    <i class="fas fa-check text-white text-lg"></i>
-                                </div>
-                            </div>
-                            
-                            <h3 class="text-2xl font-bold mb-2">Luis EDMK</h3>
-                            <p class="text-cyan-400 mb-4">Data Scientist & ML Engineer</p>
-                            
-                            <!-- Social Links -->
-                            <div class="flex gap-4 justify-center">
-                                <a href="https://github.com/LuIsEDMK" target="_blank" class="w-10 h-10 rounded-full glass-card flex items-center justify-center hover:bg-white/10 transition-colors text-gray-300 hover:text-white">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                                <a href="https://www.linkedin.com/in/luis-eduardo-sade/" target="_blank" class="w-10 h-10 rounded-full glass-card flex items-center justify-center hover:bg-white/10 transition-colors text-gray-300 hover:text-white">
-                                    <i class="fab fa-linkedin-in"></i>
-                                </a>
-                                <a href="#" class="w-10 h-10 rounded-full glass-card flex items-center justify-center hover:bg-white/10 transition-colors text-gray-300 hover:text-white">
-                                    <i class="fas fa-envelope"></i>
-                                </a>
-                            </div>
+                    <div class="pillar reveal">
+                        <h2>Modelando</h2>
+                        <div class="pillar__icons" aria-hidden="true">
+                            <i class="fab fa-python"></i><i class="fas fa-brain"></i><i class="fas fa-database"></i>
                         </div>
+                        <p>
+                            Machine learning, estatística e SQL, da limpeza ao deploy.
+                            Modelo bom não fica parado no Jupyter: precisa ser confiável,
+                            reprodutível e usado.
+                        </p>
+                    </div>
+                    <div class="pillar reveal">
+                        <h2>Comunicando</h2>
+                        <div class="pillar__icons" aria-hidden="true">
+                            <i class="fas fa-chalkboard-user"></i><i class="fas fa-pen-nib"></i><i class="fas fa-comments"></i>
+                        </div>
+                        <p>
+                            Documento bem, escrevo READMEs honestos e explico resultados
+                            complexos para quem não é da área, incluindo os limites de cada modelo.
+                        </p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="py-24 bg-primary/30 relative overflow-hidden">
-        <div class="absolute inset-0 grid-pattern opacity-30"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-16 scroll-reveal">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">
-                    Habilidades & <span class="gradient-text">Tecnologias</span>
-                </h2>
-                <p class="text-gray-400 max-w-2xl mx-auto">
-                    Stack tecnológico completo para ciência de dados, desde a coleta e processamento até o deploy em produção.
+        <!-- PROJETOS -->
+        <section class="section section--tint" id="projetos">
+            <div class="container">
+                <h2 class="section__title reveal">Projetos em Destaque</h2>
+                <div id="projects-list" class="projects">
+                    <!-- preenchido por js/main.js a partir de js/data.js -->
+                </div>
+                <p class="center reveal">
+                    <a class="pill" href="https://github.com/LuIsEDMK?tab=repositories" target="_blank" rel="noopener">Todos os repositórios</a>
                 </p>
             </div>
+        </section>
 
-            <!-- Skills Grid -->
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="skills-grid">
-                <!-- Skills will be populated by JavaScript -->
+        <!-- NÚMEROS (GitHub ao vivo) -->
+        <section class="section" id="numeros">
+            <div class="container">
+                <h2 class="section__title reveal">Meu GitHub em Números</h2>
+                <div class="tiles reveal" id="gh-tiles" aria-live="polite">
+                    <div class="tile"><span class="tile__n">…</span><span class="tile__l">carregando</span></div>
+                </div>
+                <div class="charts">
+                    <figure class="chart reveal">
+                        <figcaption class="chart__title">Repositórios por linguagem</figcaption>
+                        <div class="bars" id="lang-bars"></div>
+                        <p class="chart__note" id="lang-note"></p>
+                    </figure>
+                    <figure class="chart reveal">
+                        <figcaption class="chart__title">Repositórios criados por trimestre</figcaption>
+                        <div class="chart__svg"><svg id="timeline" role="img" aria-label="Gráfico de colunas com repositórios criados por trimestre"></svg></div>
+                    </figure>
+                </div>
+                <p class="chart__source" id="gh-source">Fonte: API pública do GitHub</p>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 scroll-reveal">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">
-                    Projetos em <span class="gradient-text">Destaque</span>
-                </h2>
-                <p class="text-gray-400 max-w-2xl mx-auto">
-                    Uma seleção dos meus melhores trabalhos em Data Science, Machine Learning e Análise de Dados.
+        <!-- CONTATO -->
+        <section class="contact" id="contato">
+            <canvas id="particles-2" aria-hidden="true"></canvas>
+            <div class="container contact__inner reveal">
+                <h2>Vamos conversar?</h2>
+                <p>Aberto a vagas, projetos e boas conversas sobre dados.</p>
+                <p class="contact__mail"><a href="mailto:duduluis366@outlook.com">duduluis366@outlook.com</a></p>
+                <p class="contact__btns">
+                    <a class="pill pill--light" href="https://www.linkedin.com/in/luis-eduardo-sade/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+                    <a class="pill pill--light" href="https://github.com/LuIsEDMK" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                    <a class="pill pill--light" href="https://luisedmk.github.io/cv/" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> Currículo</a>
                 </p>
             </div>
+        </section>
+    </main>
 
-            <!-- Projects Grid -->
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
-                <!-- Projects will be populated by JavaScript -->
-            </div>
-
-            <!-- View All Button -->
-            <div class="mt-12 text-center space-y-4">
-                <div class="flex flex-wrap justify-center gap-4">
-                    <a href="https://github.com/LuIsEDMK?tab=repositories" target="_blank" class="inline-flex items-center gap-2 px-8 py-3 rounded-full glass-card border border-white/20 hover:border-cyan-400/50 hover:bg-white/5 transition-all text-cyan-400 font-semibold">
-                        <i class="fab fa-github"></i>
-                        Ver repositórios
-                        <i class="fas fa-arrow-right ml-2"></i>
-                    </a>
-                    <a href="https://luisedmk.github.io/cv/" target="_blank" class="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-600 hover:to-purple-700 text-white font-semibold transition-all hover:scale-105">
-                        <i class="fas fa-file-alt"></i>
-                        Ver Currículo
-                    </a>
-                </div>
-                <p class="text-gray-500 text-sm">
-                    💡 Cada projeto tem link direto para o código fonte no GitHub
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-24 bg-primary/30 relative overflow-hidden">
-        <div class="absolute inset-0 grid-pattern opacity-30"></div>
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="glass-card rounded-3xl p-8 md:p-12 border border-white/10 scroll-reveal">
-                <div class="text-center mb-10">
-                    <h2 class="text-3xl md:text-4xl font-bold mb-4">
-                        Vamos <span class="gradient-text">Conversar</span>?
-                    </h2>
-                    <p class="text-gray-400">
-                        Estou sempre aberto a discutir novos projetos, oportunidades de colaboração ou apenas trocar ideias sobre Data Science.
-                    </p>
-                </div>
-
-                <!-- Contact Links -->
-                <div class="grid md:grid-cols-3 gap-6 mb-10">
-                    <a href="mailto:duduluis366@outlook.com" class="flex flex-col items-center p-6 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors group">
-                        <div class="w-14 h-14 rounded-full bg-cyan-500/10 flex items-center justify-center text-cyan-400 text-2xl mb-3 group-hover:scale-110 transition-transform">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <span class="text-sm text-gray-400">Email</span>
-                        <span class="font-semibold text-white">Enviar mensagem</span>
-                    </a>
-                    
-                    <a href="https://github.com/LuIsEDMK" target="_blank" class="flex flex-col items-center p-6 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors group">
-                        <div class="w-14 h-14 rounded-full bg-purple-500/10 flex items-center justify-center text-purple-400 text-2xl mb-3 group-hover:scale-110 transition-transform">
-                            <i class="fab fa-github"></i>
-                        </div>
-                        <span class="text-sm text-gray-400">GitHub</span>
-                        <span class="font-semibold text-white">@LuIsEDMK</span>
-                    </a>
-                    
-                    <a href="https://www.linkedin.com/in/luis-eduardo-sade/" target="_blank" class="flex flex-col items-center p-6 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors group">
-                        <div class="w-14 h-14 rounded-full bg-pink-500/10 flex items-center justify-center text-pink-400 text-2xl mb-3 group-hover:scale-110 transition-transform">
-                            <i class="fab fa-linkedin-in"></i>
-                        </div>
-                        <span class="text-sm text-gray-400">LinkedIn</span>
-                        <span class="font-semibold text-white">Luis Eduardo Sade</span>
-                    </a>
-                </div>
-
-                <!-- Contact Form -->
-                <form class="space-y-6" onsubmit="event.preventDefault(); alert('Funcionalidade de envio de email precisa ser configurada com backend ou serviço de formulário como Formspree/Netlify Forms.');">
-                    <div class="grid md:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block text-sm font-medium text-gray-400 mb-2">Nome</label>
-                            <input type="text" class="w-full px-4 py-3 rounded-xl bg-dark border border-white/10 focus:border-cyan-400/50 focus:outline-none text-white placeholder-gray-600 transition-colors" placeholder="Seu nome">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-400 mb-2">Email</label>
-                            <input type="email" class="w-full px-4 py-3 rounded-xl bg-dark border border-white/10 focus:border-cyan-400/50 focus:outline-none text-white placeholder-gray-600 transition-colors" placeholder="seu@email.com">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-400 mb-2">Assunto</label>
-                        <input type="text" class="w-full px-4 py-3 rounded-xl bg-dark border border-white/10 focus:border-cyan-400/50 focus:outline-none text-white placeholder-gray-600 transition-colors" placeholder="Assunto da mensagem">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-400 mb-2">Mensagem</label>
-                        <textarea rows="4" class="w-full px-4 py-3 rounded-xl bg-dark border border-white/10 focus:border-cyan-400/50 focus:outline-none text-white placeholder-gray-600 transition-colors resize-none" placeholder="Descreva seu projeto ou oportunidade..."></textarea>
-                    </div>
-                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-600 hover:to-purple-700 text-white font-bold rounded-xl transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2">
-                        <i class="fas fa-paper-plane"></i>
-                        Enviar Mensagem
-                    </button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="border-t border-white/10 py-8 bg-dark">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
-            <div class="flex items-center gap-2">
-                <div class="w-8 h-8 bg-gradient-to-br from-cyan-400 to-purple-600 rounded-lg flex items-center justify-center">
-                    <span class="font-bold text-white text-sm">LE</span>
-                </div>
-                <span class="font-bold text-lg">Luis<span class="text-cyan-400">EDMK</span></span>
-            </div>
-            
-            <div class="text-gray-500 text-sm">
-                © 2024 Luis EDMK. Todos os direitos reservados.
-            </div>
-            
-            <div class="flex gap-4">
-                <a href="https://github.com/LuIsEDMK" target="_blank" class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-gray-400 hover:text-white hover:border-cyan-400/30 transition-all">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/luis-eduardo-sade/" target="_blank" class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-gray-400 hover:text-white hover:border-cyan-400/30 transition-all">
-                    <i class="fab fa-linkedin-in"></i>
-                </a>
-                <a href="#" class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-gray-400 hover:text-white hover:border-cyan-400/30 transition-all">
-                    <i class="fab fa-twitter"></i>
-                </a>
-            </div>
-        </div>
+    <footer class="footer">
+        <p>© <span id="year">2026</span> Luis Eduardo Sade</p>
     </footer>
 
-    <!-- Scripts -->
     <script src="js/data.js"></script>
+    <script src="js/charts.js"></script>
     <script src="js/main.js"></script>
-    <script src="js/typing.js"></script>
-    <script src="js/animations.js"></script>
 </body>
 </html>
